@@ -1,0 +1,913 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .app {
+    font-family: 'Sora', sans-serif;
+    padding: 1.5rem 0;
+    color: var(--color-text-primary);
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .nav-tab {
+    font-family: 'Sora', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 0.5px solid var(--color-border-secondary);
+    background: transparent;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .nav-tab.active {
+    background: #1D9E75;
+    color: white;
+    border-color: #1D9E75;
+  }
+
+  .screens-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .phone-frame {
+    background: var(--color-background-secondary);
+    border-radius: 20px;
+    padding: 12px;
+    border: 0.5px solid var(--color-border-tertiary);
+    position: relative;
+  }
+
+  .phone-screen {
+    background: var(--color-background-primary);
+    border-radius: 14px;
+    overflow: hidden;
+    min-height: 380px;
+    border: 0.5px solid var(--color-border-tertiary);
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+
+  .phone-screen:hover { transform: scale(1.01); }
+
+  .screen-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    text-align: center;
+    margin-top: 10px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .status-bar {
+    background: #0F6E56;
+    padding: 8px 12px 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .status-bar span {
+    font-size: 9px;
+    color: white;
+    font-weight: 500;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .screen-header {
+    background: #0F6E56;
+    padding: 10px 12px 14px;
+  }
+
+  .screen-header h2 {
+    font-size: 15px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 2px;
+  }
+
+  .screen-header p {
+    font-size: 9px;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .screen-body {
+    padding: 12px;
+  }
+
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    border: 0.5px solid var(--color-border-tertiary);
+    background: var(--color-background-secondary);
+    cursor: pointer;
+  }
+
+  .menu-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .icon-empeno { background: #E1F5EE; }
+  .icon-desempeno { background: #EEEDFE; }
+  .icon-refrendo { background: #FAEEDA; }
+  .icon-clientes { background: #FCEBEB; }
+  .icon-inventario { background: #E6F1FB; }
+  .icon-reportes { background: #EAF3DE; }
+
+  .menu-text { flex: 1; }
+  .menu-text strong { font-size: 10px; font-weight: 500; display: block; color: var(--color-text-primary); }
+  .menu-text small { font-size: 8px; color: var(--color-text-secondary); }
+  .menu-arrow { font-size: 10px; color: var(--color-text-secondary); }
+
+  .form-field {
+    margin-bottom: 8px;
+  }
+
+  .form-label {
+    font-size: 8px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    display: block;
+    margin-bottom: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .form-input {
+    width: 100%;
+    background: var(--color-background-secondary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 10px;
+    font-family: 'Sora', sans-serif;
+    color: var(--color-text-primary);
+  }
+
+  .form-input.filled {
+    color: var(--color-text-primary);
+    border-color: #1D9E75;
+  }
+
+  .btn-primary {
+    width: 100%;
+    background: #0F6E56;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 9px;
+    font-size: 11px;
+    font-weight: 500;
+    font-family: 'Sora', sans-serif;
+    margin-top: 8px;
+    cursor: pointer;
+  }
+
+  .btn-secondary {
+    width: 100%;
+    background: transparent;
+    color: #0F6E56;
+    border: 0.5px solid #1D9E75;
+    border-radius: 8px;
+    padding: 7px;
+    font-size: 10px;
+    font-weight: 500;
+    font-family: 'Sora', sans-serif;
+    margin-top: 4px;
+    cursor: pointer;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 8px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+  }
+
+  .tag-pendiente { background: #FAEEDA; color: #854F0B; }
+  .tag-activo { background: #E1F5EE; color: #0F6E56; }
+  .tag-vencido { background: #FCEBEB; color: #A32D2D; }
+
+  .ticket-card {
+    background: var(--color-background-secondary);
+    border-radius: 8px;
+    padding: 8px 10px;
+    border: 0.5px solid var(--color-border-tertiary);
+    margin-bottom: 6px;
+  }
+
+  .ticket-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .ticket-id {
+    font-size: 9px;
+    font-weight: 500;
+    font-family: 'DM Mono', monospace;
+    color: #0F6E56;
+  }
+
+  .ticket-amount {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  .ticket-meta {
+    font-size: 8px;
+    color: var(--color-text-secondary);
+    margin-top: 2px;
+  }
+
+  .bottom-bar {
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 0 6px;
+    border-top: 0.5px solid var(--color-border-tertiary);
+    background: var(--color-background-primary);
+  }
+
+  .bottom-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 7px;
+    color: var(--color-text-secondary);
+  }
+
+  .bottom-item.active { color: #1D9E75; }
+  .bottom-dot { width: 4px; height: 4px; border-radius: 50%; background: #1D9E75; }
+
+  .divider {
+    height: 0.5px;
+    background: var(--color-border-tertiary);
+    margin: 8px 0;
+  }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+  }
+
+  .info-label { font-size: 8px; color: var(--color-text-secondary); }
+  .info-value { font-size: 8px; font-weight: 500; color: var(--color-text-primary); font-family: 'DM Mono', monospace; }
+  .info-value.green { color: #0F6E56; }
+  .info-value.amber { color: #854F0B; }
+
+  .section-title {
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    background: #0F6E56;
+  }
+
+  .logo-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  .logo-text { color: white; }
+  .logo-text strong { display: block; font-size: 11px; }
+  .logo-text small { font-size: 8px; opacity: 0.7; }
+
+  .detail-view {
+    display: none;
+  }
+
+  .detail-view.show {
+    display: block;
+  }
+
+  .all-view.hide {
+    display: none;
+  }
+
+  .back-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    color: white;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin-bottom: 4px;
+    font-family: 'Sora', sans-serif;
+  }
+
+  .highlight-box {
+    background: #E1F5EE;
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    border: 0.5px solid #9FE1CB;
+  }
+
+  .highlight-amount {
+    font-size: 20px;
+    font-weight: 600;
+    color: #0F6E56;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .highlight-label {
+    font-size: 8px;
+    color: #1D9E75;
+    margin-bottom: 2px;
+  }
+</style>
+
+<div class="app">
+
+  <div class="nav-tabs" id="navTabs">
+    <button class="nav-tab active" onclick="showScreen('home')">Inicio</button>
+    <button class="nav-tab" onclick="showScreen('empeno')">Nuevo empeño</button>
+    <button class="nav-tab" onclick="showScreen('desempeno')">Desempeño</button>
+    <button class="nav-tab" onclick="showScreen('refrendo')">Refrendo</button>
+    <button class="nav-tab" onclick="showScreen('clientes')">Clientes</button>
+    <button class="nav-tab" onclick="showScreen('ticket')">Ticket / Detalle</button>
+  </div>
+
+  <!-- PANTALLA: HOME / MENÚ PRINCIPAL -->
+  <div id="screen-home" class="screens-grid">
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="status-bar">
+          <span>9:41</span><span>●●●●</span>
+        </div>
+        <div class="logo-area">
+          <div class="logo-icon">💎</div>
+          <div class="logo-text">
+            <strong>EmpeñoFácil</strong>
+            <small>Casa de Empeños</small>
+          </div>
+        </div>
+        <div class="screen-body">
+          <div class="section-title" style="margin-bottom:8px;">Operaciones</div>
+
+          <div class="menu-item">
+            <div class="menu-icon icon-empeno">💍</div>
+            <div class="menu-text">
+              <strong>Nuevo Empeño</strong>
+              <small>Registrar artículo y préstamo</small>
+            </div>
+            <span class="menu-arrow">›</span>
+          </div>
+
+          <div class="menu-item">
+            <div class="menu-icon icon-desempeno">✅</div>
+            <div class="menu-text">
+              <strong>Desempeño</strong>
+              <small>Recuperar artículo empeñado</small>
+            </div>
+            <span class="menu-arrow">›</span>
+          </div>
+
+          <div class="menu-item">
+            <div class="menu-icon icon-refrendo">🔄</div>
+            <div class="menu-text">
+              <strong>Refrendo</strong>
+              <small>Pagar intereses y renovar</small>
+            </div>
+            <span class="menu-arrow">›</span>
+          </div>
+
+          <div class="divider"></div>
+          <div class="section-title">Consultas</div>
+
+          <div class="menu-item">
+            <div class="menu-icon icon-clientes">👤</div>
+            <div class="menu-text">
+              <strong>Clientes</strong>
+              <small>Buscar historial</small>
+            </div>
+            <span class="menu-arrow">›</span>
+          </div>
+
+          <div class="menu-item">
+            <div class="menu-icon icon-inventario">📦</div>
+            <div class="menu-text">
+              <strong>Inventario</strong>
+              <small>Artículos en garantía</small>
+            </div>
+            <span class="menu-arrow">›</span>
+          </div>
+
+          <div class="menu-item">
+            <div class="menu-icon icon-reportes">📊</div>
+            <div class="menu-text">
+              <strong>Reportes</strong>
+              <small>Resumen del día</small>
+            </div>
+            <span class="menu-arrow">›</span>
+          </div>
+
+        </div>
+        <div class="bottom-bar">
+          <div class="bottom-item active">🏠<span>Inicio</span><div class="bottom-dot"></div></div>
+          <div class="bottom-item">📋<span>Empeños</span></div>
+          <div class="bottom-item">👤<span>Clientes</span></div>
+          <div class="bottom-item">⚙️<span>Config</span></div>
+        </div>
+      </div>
+      <div class="screen-label">Menú Principal</div>
+    </div>
+
+    <!-- RESUMEN DEL DÍA -->
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="status-bar">
+          <span>9:41</span><span>100%</span>
+        </div>
+        <div class="screen-header">
+          <h2>Resumen del día</h2>
+          <p>Lunes 06 de abril, 2026</p>
+        </div>
+        <div class="screen-body">
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px; margin-bottom:10px;">
+            <div style="background: #E1F5EE; border-radius:8px; padding:8px; border: 0.5px solid #9FE1CB;">
+              <div style="font-size:8px; color:#1D9E75; margin-bottom:2px;">Empeños hoy</div>
+              <div style="font-size:18px; font-weight:600; color:#0F6E56; font-family:'DM Mono',monospace;">12</div>
+            </div>
+            <div style="background: #EEEDFE; border-radius:8px; padding:8px; border: 0.5px solid #CECBF6;">
+              <div style="font-size:8px; color:#534AB7; margin-bottom:2px;">Desempeños</div>
+              <div style="font-size:18px; font-weight:600; color:#3C3489; font-family:'DM Mono',monospace;">7</div>
+            </div>
+            <div style="background: #FAEEDA; border-radius:8px; padding:8px; border: 0.5px solid #FAC775;">
+              <div style="font-size:8px; color:#854F0B; margin-bottom:2px;">Refrendos</div>
+              <div style="font-size:18px; font-weight:600; color:#633806; font-family:'DM Mono',monospace;">5</div>
+            </div>
+            <div style="background: #EAF3DE; border-radius:8px; padding:8px; border: 0.5px solid #C0DD97;">
+              <div style="font-size:8px; color:#3B6D11; margin-bottom:2px;">Ingreso total</div>
+              <div style="font-size:14px; font-weight:600; color:#27500A; font-family:'DM Mono',monospace;">$8,450</div>
+            </div>
+          </div>
+
+          <div class="section-title">Próximos a vencer</div>
+          <div class="ticket-card">
+            <div class="ticket-row">
+              <span class="ticket-id">#EMP-1042</span>
+              <span class="tag tag-pendiente">Vence mañana</span>
+            </div>
+            <div class="ticket-meta">Reloj Casio · María García · $850</div>
+          </div>
+          <div class="ticket-card">
+            <div class="ticket-row">
+              <span class="ticket-id">#EMP-1039</span>
+              <span class="tag tag-vencido">Vencido</span>
+            </div>
+            <div class="ticket-meta">Cadena oro · Juan Pérez · $1,200</div>
+          </div>
+        </div>
+        <div class="bottom-bar">
+          <div class="bottom-item">🏠<span>Inicio</span></div>
+          <div class="bottom-item active">📋<span>Empeños</span><div class="bottom-dot"></div></div>
+          <div class="bottom-item">👤<span>Clientes</span></div>
+          <div class="bottom-item">⚙️<span>Config</span></div>
+        </div>
+      </div>
+      <div class="screen-label">Dashboard</div>
+    </div>
+  </div>
+
+  <!-- PANTALLA: NUEVO EMPEÑO -->
+  <div id="screen-empeno" class="screens-grid" style="display:none;">
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:41</span><span>100%</span></div>
+        <div class="screen-header">
+          <button class="back-btn">← Inicio</button>
+          <h2>Nuevo Empeño</h2>
+          <p>Paso 1 de 3 — Datos del cliente</p>
+        </div>
+        <div class="screen-body">
+          <div class="section-title">Datos del cliente</div>
+          <div class="form-field">
+            <label class="form-label">Buscar cliente (nombre / teléfono)</label>
+            <input class="form-input" placeholder="Ej: María García..." />
+          </div>
+          <div class="ticket-card" style="border-color:#1D9E75; margin-top:4px;">
+            <div class="ticket-row">
+              <span style="font-size:10px; font-weight:500;">María García Ruiz</span>
+              <span class="tag tag-activo">Cliente activo</span>
+            </div>
+            <div class="ticket-meta">📞 555-1234 · 3 empeños anteriores</div>
+          </div>
+          <div class="divider"></div>
+          <div class="section-title">Datos del artículo</div>
+          <div class="form-field">
+            <label class="form-label">Categoría</label>
+            <select class="form-input">
+              <option>Joyería y relojes</option>
+              <option>Electrónica</option>
+              <option>Herramientas</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Descripción del artículo</label>
+            <input class="form-input filled" value="Reloj Casio Edifice EFR-552" />
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+            <div class="form-field">
+              <label class="form-label">Estado</label>
+              <select class="form-input"><option>Bueno</option></select>
+            </div>
+            <div class="form-field">
+              <label class="form-label">Fotos</label>
+              <input class="form-input" placeholder="📷 Agregar" />
+            </div>
+          </div>
+          <button class="btn-primary">Siguiente → Avalúo</button>
+        </div>
+      </div>
+      <div class="screen-label">Nuevo Empeño — Paso 1</div>
+    </div>
+
+    <!-- PASO 2: AVALÚO Y PRÉSTAMO -->
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:41</span><span>100%</span></div>
+        <div class="screen-header">
+          <button class="back-btn">← Artículo</button>
+          <h2>Avalúo y Préstamo</h2>
+          <p>Paso 2 de 3 — Condiciones</p>
+        </div>
+        <div class="screen-body">
+          <div class="highlight-box">
+            <div class="highlight-label">Reloj Casio Edifice · Estado: Bueno</div>
+            <div class="highlight-amount">$850.00</div>
+            <div style="font-size:8px; color:#1D9E75;">Valor de préstamo sugerido</div>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Monto del préstamo ($)</label>
+            <input class="form-input filled" value="850" />
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+            <div class="form-field">
+              <label class="form-label">Tasa de interés (%)</label>
+              <input class="form-input filled" value="10" />
+            </div>
+            <div class="form-field">
+              <label class="form-label">Plazo (días)</label>
+              <input class="form-input filled" value="30" />
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="section-title">Resumen calculado</div>
+          <div class="info-row"><span class="info-label">Fecha de vencimiento</span><span class="info-value amber">06/May/2026</span></div>
+          <div class="info-row"><span class="info-label">Interés mensual</span><span class="info-value">$85.00</span></div>
+          <div class="info-row"><span class="info-label">Total a pagar</span><span class="info-value green">$935.00</span></div>
+          <button class="btn-primary">Siguiente → Confirmar</button>
+          <button class="btn-secondary">← Regresar</button>
+        </div>
+      </div>
+      <div class="screen-label">Nuevo Empeño — Paso 2</div>
+    </div>
+
+    <!-- PASO 3: CONFIRMACIÓN -->
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:41</span><span>100%</span></div>
+        <div class="screen-header">
+          <button class="back-btn">← Préstamo</button>
+          <h2>Confirmar Empeño</h2>
+          <p>Paso 3 de 3 — Revisión final</p>
+        </div>
+        <div class="screen-body">
+          <div class="ticket-card" style="border-color:#1D9E75;">
+            <div style="font-size:9px; color:#0F6E56; font-weight:600; margin-bottom:5px;">TICKET #EMP-1055</div>
+            <div class="info-row"><span class="info-label">Cliente</span><span class="info-value">María García R.</span></div>
+            <div class="info-row"><span class="info-label">Artículo</span><span class="info-value">Reloj Casio Edifice</span></div>
+            <div class="info-row"><span class="info-label">Préstamo</span><span class="info-value green">$850.00</span></div>
+            <div class="info-row"><span class="info-label">Interés (10%)</span><span class="info-value">$85.00</span></div>
+            <div class="info-row"><span class="info-label">Vencimiento</span><span class="info-value amber">06/May/2026</span></div>
+            <div class="info-row"><span class="info-label">Total a pagar</span><span class="info-value green">$935.00</span></div>
+          </div>
+          <div style="font-size:8px; color:var(--color-text-secondary); margin-bottom:8px; text-align:center;">El cliente firma de conformidad</div>
+          <div style="border: 0.5px dashed var(--color-border-secondary); border-radius:8px; height:50px; display:flex; align-items:center; justify-content:center; margin-bottom:8px;">
+            <span style="font-size:9px; color:var(--color-text-secondary);">✍️ Firma del cliente</span>
+          </div>
+          <button class="btn-primary">✔ Guardar e Imprimir Ticket</button>
+          <button class="btn-secondary">← Regresar</button>
+        </div>
+      </div>
+      <div class="screen-label">Nuevo Empeño — Paso 3</div>
+    </div>
+  </div>
+
+  <!-- PANTALLA: DESEMPEÑO -->
+  <div id="screen-desempeno" class="screens-grid" style="display:none;">
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:41</span><span>100%</span></div>
+        <div class="screen-header">
+          <button class="back-btn">← Inicio</button>
+          <h2>Desempeño</h2>
+          <p>Recuperar artículo empeñado</p>
+        </div>
+        <div class="screen-body">
+          <div class="form-field">
+            <label class="form-label">Buscar empeño (# ticket o cliente)</label>
+            <input class="form-input filled" value="#EMP-1042" />
+          </div>
+          <div class="divider"></div>
+          <div class="section-title">Empeño encontrado</div>
+          <div class="ticket-card" style="border-color:#1D9E75;">
+            <div class="ticket-row" style="margin-bottom:4px;">
+              <span class="ticket-id">#EMP-1042</span>
+              <span class="tag tag-pendiente">Vence mañana</span>
+            </div>
+            <div class="info-row"><span class="info-label">Cliente</span><span class="info-value">María García R.</span></div>
+            <div class="info-row"><span class="info-label">Artículo</span><span class="info-value">Reloj Casio Edifice</span></div>
+            <div class="info-row"><span class="info-label">Préstamo original</span><span class="info-value">$850.00</span></div>
+            <div class="info-row"><span class="info-label">Interés generado</span><span class="info-value amber">$85.00</span></div>
+            <div class="divider"></div>
+            <div class="info-row"><span class="info-label" style="font-weight:600; font-size:9px;">Total a pagar</span><span class="info-value green" style="font-size:14px; font-weight:600;">$935.00</span></div>
+          </div>
+          <div class="form-field" style="margin-top:8px;">
+            <label class="form-label">Método de pago</label>
+            <select class="form-input"><option>Efectivo</option><option>Transferencia</option></select>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Cantidad recibida ($)</label>
+            <input class="form-input filled" value="935" />
+          </div>
+          <button class="btn-primary" style="background:#0F6E56;">✔ Confirmar Desempeño</button>
+        </div>
+      </div>
+      <div class="screen-label">Desempeño</div>
+    </div>
+
+    <!-- CONFIRMACION DESEMPEÑO -->
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:41</span><span>100%</span></div>
+        <div class="screen-header">
+          <h2>¡Desempeño exitoso!</h2>
+          <p>Artículo listo para entrega</p>
+        </div>
+        <div class="screen-body" style="text-align:center; padding-top:20px;">
+          <div style="width:52px; height:52px; border-radius:50%; background:#E1F5EE; border: 2px solid #1D9E75; display:flex; align-items:center; justify-content:center; font-size:24px; margin:0 auto 12px;">✓</div>
+          <div style="font-size:12px; font-weight:600; color:#0F6E56; margin-bottom:4px;">Pago recibido</div>
+          <div style="font-family:'DM Mono',monospace; font-size:22px; font-weight:600; color:var(--color-text-primary); margin-bottom:12px;">$935.00</div>
+          <div class="ticket-card" style="text-align:left;">
+            <div class="info-row"><span class="info-label">Ticket</span><span class="info-value">#EMP-1042</span></div>
+            <div class="info-row"><span class="info-label">Cliente</span><span class="info-value">María García R.</span></div>
+            <div class="info-row"><span class="info-label">Artículo entregado</span><span class="info-value green">Reloj Casio Edifice</span></div>
+            <div class="info-row"><span class="info-label">Cambio</span><span class="info-value">$0.00</span></div>
+          </div>
+          <button class="btn-primary" style="margin-top:10px;">🖨 Imprimir comprobante</button>
+          <button class="btn-secondary">Ir al inicio</button>
+        </div>
+      </div>
+      <div class="screen-label">Confirmación Desempeño</div>
+    </div>
+  </div>
+
+  <!-- PANTALLA: REFRENDO -->
+  <div id="screen-refrendo" class="screens-grid" style="display:none;">
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:41</span><span>100%</span></div>
+        <div class="screen-header">
+          <button class="back-btn">← Inicio</button>
+          <h2>Refrendo</h2>
+          <p>Pagar intereses y renovar plazo</p>
+        </div>
+        <div class="screen-body">
+          <div class="form-field">
+            <label class="form-label">Buscar empeño (# ticket o cliente)</label>
+            <input class="form-input filled" value="#EMP-1039" />
+          </div>
+          <div class="divider"></div>
+          <div class="ticket-card" style="border-color:#EF9F27;">
+            <div class="ticket-row" style="margin-bottom:4px;">
+              <span class="ticket-id">#EMP-1039</span>
+              <span class="tag tag-vencido">Vencido</span>
+            </div>
+            <div class="info-row"><span class="info-label">Cliente</span><span class="info-value">Juan Pérez M.</span></div>
+            <div class="info-row"><span class="info-label">Artículo</span><span class="info-value">Cadena oro 18k</span></div>
+            <div class="info-row"><span class="info-label">Capital</span><span class="info-value">$1,200.00</span></div>
+            <div class="info-row"><span class="info-label">Interés generado</span><span class="info-value amber">$120.00</span></div>
+          </div>
+          <div class="section-title" style="margin-top:8px;">Nueva vigencia</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+            <div class="form-field">
+              <label class="form-label">Nuevo plazo (días)</label>
+              <input class="form-input filled" value="30" />
+            </div>
+            <div class="form-field">
+              <label class="form-label">Tasa (%)</label>
+              <input class="form-input filled" value="10" />
+            </div>
+          </div>
+          <div class="ticket-card" style="border-color:#1D9E75; margin-top:4px;">
+            <div class="info-row"><span class="info-label">Interés a pagar HOY</span><span class="info-value amber" style="font-size:12px; font-weight:600;">$120.00</span></div>
+            <div class="info-row"><span class="info-label">Nuevo vencimiento</span><span class="info-value">06/May/2026</span></div>
+            <div class="info-row"><span class="info-label">Próximo interés</span><span class="info-value">$120.00</span></div>
+            <div class="info-row"><span class="info-label">Total siguiente cobro</span><span class="info-value green">$1,440.00</span></div>
+          </div>
+          <button class="btn-primary" style="background:#854F0B;">🔄 Confirmar Refrendo</button>
+        </div>
+      </div>
+      <div class="screen-label">Refrendo</div>
+    </div>
+
+    <!-- CONFIRMACIÓN REFRENDO -->
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:41</span><span>100%</span></div>
+        <div class="screen-header">
+          <h2>¡Refrendo exitoso!</h2>
+          <p>Plazo renovado correctamente</p>
+        </div>
+        <div class="screen-body" style="text-align:center; padding-top:20px;">
+          <div style="width:52px; height:52px; border-radius:50%; background:#FAEEDA; border: 2px solid #EF9F27; display:flex; align-items:center; justify-content:center; font-size:22px; margin:0 auto 12px;">🔄</div>
+          <div style="font-size:12px; font-weight:600; color:#854F0B; margin-bottom:4px;">Refrendo pagado</div>
+          <div style="font-family:'DM Mono',monospace; font-size:22px; font-weight:600; color:var(--color-text-primary); margin-bottom:12px;">$120.00</div>
+          <div class="ticket-card" style="text-align:left;">
+            <div class="info-row"><span class="info-label">Ticket</span><span class="info-value">#EMP-1039</span></div>
+            <div class="info-row"><span class="info-label">Nuevo vencimiento</span><span class="info-value amber">06/May/2026</span></div>
+            <div class="info-row"><span class="info-label">Capital pendiente</span><span class="info-value">$1,200.00</span></div>
+            <div class="info-row"><span class="info-label">Estado</span><span class="info-value green">Activo ✓</span></div>
+          </div>
+          <button class="btn-primary" style="margin-top:10px;">🖨 Imprimir ticket actualizado</button>
+          <button class="btn-secondary">Ir al inicio</button>
+        </div>
+      </div>
+      <div class="screen-label">Confirmación Refrendo</div>
+    </div>
+  </div>
+
+  <!-- PANTALLA: CLIENTES -->
+  <div id="screen-clientes" class="screens-grid" style="display:none;">
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:41</span><span>100%</span></div>
+        <div class="screen-header">
+          <button class="back-btn">← Inicio</button>
+          <h2>Clientes</h2>
+          <p>Búsqueda e historial</p>
+        </div>
+        <div class="screen-body">
+          <div class="form-field">
+            <label class="form-label">Buscar cliente</label>
+            <input class="form-input" placeholder="Nombre, teléfono o INE..." />
+          </div>
+          <div class="divider"></div>
+          <div class="section-title">Recientes</div>
+
+          <div class="ticket-card" style="cursor:pointer;">
+            <div class="ticket-row">
+              <div>
+                <div style="font-size:10px; font-weight:500;">María García Ruiz</div>
+                <div class="ticket-meta">📞 555-1234 · 3 empeños</div>
+              </div>
+              <div style="text-align:right;">
+                <span class="tag tag-activo">Activo</span>
+                <div style="font-size:8px; color:var(--color-text-secondary);">$850 vigente</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ticket-card" style="cursor:pointer;">
+            <div class="ticket-row">
+              <div>
+                <div style="font-size:10px; font-weight:500;">Juan Pérez Mendoza</div>
+                <div class="ticket-meta">📞 555-5678 · 7 empeños</div>
+              </div>
+              <div style="text-align:right;">
+                <span class="tag tag-vencido">Vencido</span>
+                <div style="font-size:8px; color:var(--color-text-secondary);">$1,200 pendiente</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ticket-card" style="cursor:pointer;">
+            <div class="ticket-row">
+              <div>
+                <div style="font-size:10px; font-weight:500;">Ana Torres Villanueva</div>
+                <div class="ticket-meta">📞 555-9012 · 1 empeño</div>
+              </div>
+              <div style="text-align:right;">
+                <span class="tag tag-activo">Activo</span>
+                <div style="font-size:8px; color:var(--color-text-secondary);">$400 vigente</div>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn-secondary" style="margin-top:8px;">+ Registrar nuevo cliente</button>
+        </div>
+        <div class="bottom-bar">
+          <div class="bottom-item">🏠<span>Inicio</span></div>
+          <div class="bottom-item">📋<span>Empeños</span></div>
+          <div class="bottom-item active">👤<span>Clientes</span><div class="bottom-dot"></div></div>
+          <div class="bottom-item">⚙️<span>Config</span></div>
+        </div>
+      </div>
+      <div class="screen-label">Clientes</div>
+    </div>
+  </div>
+
+  <!-- PANTALLA: TICKET DETALLE -->
+  <div id="screen-ticket" class="screens-grid" style="display:none;">
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="status-bar"><span>9:41</span><span>100%</span></div>
+        <div class="screen-header">
+          <button class="back-btn">← Empeños</button>
+          <h2>Detalle #EMP-1042</h2>
+          <p>Estado: Activo</p>
+        </div>
+        <div class="screen-body">
+          <span class="tag tag-activo">Activo</span>
+          <div class="section-title">Artículo</div>
+          <div style="background:var(--color-background-secondary); border-radius:8px; padding:8px; border:0.5px solid var(--color-border-tertiary); margin-bottom:8px; display:flex; gap:10px; align-items:center;">
+            <div style="width:36px; height:36px; border-radius:6px; background:#E1F5EE; display:flex; align-items:center; justify-content:center; font-size:18px;">⌚</div>
+            <div>
+              <div style="font-size:10px; font-weight:500;">Reloj Casio Edifice EFR-552</div>
+              <div style="font-size:8px; color:var(--color-text-secondary);">Joyería · Estado: Bueno</div>
+            </div>
+          </div>
+          <div class="section-title">Condiciones del empeño</div>
+          <div class="info-row"><span class="info-label">Fecha empeño</span><span class="info-value">06/Abr/2026</span></div>
+          <div class="info-row"><span class="info-label">Vencimiento</span><span class="info-value amber">06/May/2026</span></div>
+          <div class="info-row"><span class="info-label">Capital prestado</span><span class="info-value">$850.00</span></div>
+          <div class="info-row"><span class="info-label">Interés (10%/mes)</span><span class="info-value">$85.00</span></div>
+          <div class="info-row"><span class="info-label">Total a pagar</span><span class="info-value green" style="font-size:12px; font-weight:600;">$935.00</span></div>
+          <div class="divider"></div>
+          <div class="section-title">Historial</div>
+          <div style="font-size:8px; color:var(--color-text-secondary); margin-bottom:10px;">
+            <div>📌 06/Abr/2026 — Empeño registrado · $850</div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+            <button class="btn-secondary" style="margin-top:0; font-size:9px;">🔄 Refrendo</button>
+            <button class="btn-primary" style="margin-top:0; font-size:9px;">✅ Desempeño</button>
+          </div>
+        </div>
+      </div>
+      <div class="screen-label">Detalle de Empeño</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showScreen(name) {
+  const screens = ['home','empeno','desempeno','refrendo','clientes','ticket'];
+  screens.forEach(s => {
+    document.getElementById('screen-' + s).style.display = (s === name) ? '' : 'none';
+  });
+  document.querySelectorAll('.nav-tab').forEach((tab, i) => {
+    tab.classList.toggle('active', screens[i] === name);
+  });
+}
+</script>
